@@ -1,0 +1,41 @@
+import {chromium} from 'playwright-core';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+const dir=path.dirname(process.env.AMS_OUTPUT);
+let b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-webgl','--ignore-gpu-blocklist']});
+try{
+ const page=await b.newPage({viewport:{width:1366,height:768},acceptDownloads:true});
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ await page.goto('http://127.0.0.1:4277/');
+ await page.waitForSelector('#device');
+ assert.equal(await page.locator('#device option').count(),19);
+ await page.click('#manage');await page.click('#new');await page.click('#go');
+ const rotation=path.join(dir,'Obrnjeni video.mp4');
+ execFileSync('ffmpeg',['-y','-loglevel','error','-display_rotation:v:0','90','-i',path.join(dir,'Video zaslona.mp4'),'-c','copy',rotation]);
+ await page.setInputFiles('#upload',rotation);
+ await page.waitForFunction(()=>document.querySelector('#uploadState').textContent.startsWith('Klikni'));
+ assert.match(await page.locator('#media button').first().textContent(),/960 × 480/);
+ await page.selectOption('#device','iphoneFold');
+ await page.locator('#media button').filter({hasText:'Video zaslona'}).first().click();
+ await page.locator('#media button').filter({hasText:'Široki'}).first().click();
+ assert.ok(await page.inputValue('#sourceiphoneFoldCover'));assert.ok(await page.inputValue('#sourceiphoneFold'));
+ await page.fill('#seconds','1');await page.locator('#seconds').press('Tab');
+ await page.fill('#title','Preverjanje');
+ await page.click('#copy');await page.click('#left');await page.click('#remove');
+ await page.locator('[data-tab=design]').click();
+ await page.fill('#brand','TEST');
+ await page.locator('[data-tab=sound]').click();
+ await page.locator('[data-tab=shot]').click();
+ await page.click('[data-format="9:16"]');
+ await page.reload();await page.waitForSelector('#device');assert.equal(await page.inputValue('#device'),'iphoneFold');
+ assert.equal(await page.inputValue('#title'),'Preverjanje');
+ await page.click('#play');await page.waitForTimeout(1400);assert.equal(await page.inputValue('#seek'),'29');
+ await page.click('#export');await page.click('#go');
+ await page.waitForSelector('#modal a',{timeout:100000});
+ const file=await page.locator('#modal a').first().textContent();
+ const meta=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',path.join(process.env.AMS_OUTPUT,file)])).streams[0];
+ assert.equal(+meta.nb_frames,30);assert.equal(meta.width,1080);assert.equal(meta.height,1920);
+ assert.deepEqual(errors,[]);console.log('PASS',file)
+}finally{await b.close()}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="sl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sled · En tek. Vsi zasloni.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#06111b;color:#f4f8fa;font:16px/1.45 "Segoe UI",sans-serif}
+main{width:min(96%,1800px);margin:clamp(16px,5vh,80px) auto}
+header,footer,.row{display:flex;align-items:center;gap:16px;justify-content:space-between}
+header{margin-bottom:20px}
+h1{font-size:clamp(20px,2.1vw,38px);letter-spacing:-.04em;margin:0;font-weight:600}
+em{color:#cdff6a;font-style:normal}
+small,time{color:#a7bac8;font-size:13px;font-variant-numeric:tabular-nums}
+article{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,23%,370px);gap:20px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#071022;border-radius:10px}
+aside{position:relative}
+nav{position:absolute;inset:0;overflow:auto;scrollbar-color:#2d4856 transparent}
+button,select{cursor:pointer;background:#0e202e;color:inherit;font:inherit;font-size:14px;border:0;border-radius:7px;padding:10px 12px}
+button:focus-visible,select:focus-visible{outline:2px solid #cdff6a;outline-offset:-2px}
+nav button{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;gap:8px;margin-bottom:3px;padding:13px}
+button:hover{background:#1b3444}
+button[aria-current=true],button[aria-pressed=true]{color:#10202c;background:#cdff6a}
+button[aria-current=true] time{color:inherit}
+footer{padding-top:16px;flex-wrap:wrap}
+.row{gap:7px}
+a{color:#cdff6a;text-underline-offset:4px}
+#caption{font-size:18px;font-weight:600}
+@media(max-width:850px){article{display:block}nav{position:static;max-height:42vh}aside{margin-top:18px}header small{display:none}main{width:93%}footer{gap:10px}}
+</style>
+<main>
+<header><h1>En tek. <em>Vsi zasloni.</em></h1><small>AMS Studio &nbsp; / &nbsp; SLED &nbsp; · &nbsp; 1080p &nbsp; · &nbsp; 30 fps</small></header>
+<article>
+<section>
+<video controls playsinline preload="auto" poster="data:image/jpeg;base64,__POSTER__" src="Sled-Vse-naprave-Cycles-1080p.mp4" aria-label="Sled na vseh napravah"></video>
+<footer>
+<span id="caption"></span>
+<div class="row">
+<select aria-label="Hitrost predvajanja">
+<option value=".25">0,25 ×</option><option value=".5">0,5 ×</option><option value="1" selected>1 ×</option>
+</select>
+<button id="loop" aria-pressed="false">Ponavljaj kader</button>
+</div>
+</footer>
+</section>
+<aside><nav aria-label="Poglavja"></nav></aside>
+</article>
+<footer><small>Izberi poglavje za predvajanje od izbranega kadra naprej.</small><a href="Sled-Vse-naprave-Cycles-1080p.mp4" download>Prenesi MP4</a></footer>
+</main>
+<script>
+const chapters=__TIMELINE__;
+const video=document.querySelector('video'), nav=document.querySelector('nav');
+const loop=document.getElementById('loop'), caption=document.getElementById('caption');
+const rate=document.querySelector('select');
+let current=-1, repeat=false;
+function select(i){
+ if(i===current)return;
+ if(current!==-1)nav.children[current].removeAttribute('aria-current');
+ current=i;
+ const b=nav.children[i];
+ b.setAttribute('aria-current','true');
+ caption.textContent=chapters[i].title;
+ if(b.offsetTop<nav.scrollTop||b.offsetTop+b.offsetHeight>nav.scrollTop+nav.clientHeight)
+   nav.scrollTop=b.offsetTop-nav.clientHeight/3;
+}
+function start(i){
+ select(i);
+ video.currentTime=(chapters[i].start+.05)/30;
+ video.play().catch(e=>{if(e.name!=='AbortError')caption.textContent='Preveri, ali je datoteka MP4 ob predvajalniku.'});
+}
+chapters.forEach((s,i)=>{
+ const b=document.createElement('button'), t=document.createElement('time');
+ t.textContent='0:'+String(Math.floor(s.start/30)).padStart(2,'0');
+ b.textContent=s.title;
+ b.append(t);
+ b.onclick=()=>start(i);
+ nav.append(b);
+});
+select(0);
+loop.onclick=()=>{repeat=!repeat;loop.setAttribute('aria-pressed',String(repeat));if(repeat)start(current)};
+rate.onchange=()=>{video.playbackRate=Number(rate.value)};
+video.onended=()=>{if(repeat)start(current)};
+video.onerror=()=>{caption.textContent='Datoteko MP4 postavi ob predvajalnik.'};
+function update(){
+ if(!video.seeking){
+  const frame=video.currentTime*30;
+  if(repeat){
+   const s=chapters[current];
+   if(frame>=s.end-.3||frame<s.start-.3)video.currentTime=(s.start+.05)/30;
+  }else select(chapters.findLastIndex(s=>frame+.001>=s.start));
+ }
+ requestAnimationFrame(update);
+}
+update();
+</script>
+</html>
+

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AMS 3D Studio</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("./fonts/PlusJakartaSans-Bold.ttf") format("truetype");font-weight:600 700}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#08101c;color:#f2f5f9;font:14px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#0d1726;border-bottom:1px solid #24344d}
+header strong{font-size:15px;letter-spacing:-0.3px;margin-right:auto}
+button,select,input{font:inherit;color:inherit;background:#162338;border:1px solid #24344d;border-radius:10px;padding:8px 10px}
+button.primary{background:#c2f581;color:#111a08;border-color:transparent;font-weight:700}
+button.active{border-color:#c2f581;color:#c2f581}
+.stage{flex:1;min-height:0;display:grid;place-items:center;position:relative;padding:10px;background:#08101c}
+canvas{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 10px 30px #0008;touch-action:none}
+.transport{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0d1726;border-top:1px solid #24344d}
+.transport input[type=range]{flex:1;accent-color:#c2f581;padding:0}
+.controls{background:#0d1726;padding:10px 12px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:34dvh;overflow:auto;border-top:1px solid #1a2940}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#99a8bd}
+.controls .full{grid-column:1/-1}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1c2b44;border:1px solid #c2f581;color:#fff;padding:10px 16px;border-radius:10px;font-size:12px;z-index:20}
+</style>
+</head>
+<body>
+<header>
+ <button id="closeBtn">✕</button>
+ <strong>AMS 3D Studio</strong>
+ <button id="fmt">9:16</button>
+ <button id="alpha">Prosojno</button>
+ <button id="sendBtn" class="primary">Dodaj v časovnico</button>
+</header>
+<div class="stage"><canvas id="canvas" width="540" height="960"></canvas></div>
+<div class="transport">
+ <button id="play">▶</button>
+ <input id="seek" type="range" min="0" max="90" value="0">
+</div>
+<div class="controls">
+ <label>Naprava<select id="device"></select></label>
+ <label>Gibanje<select id="motion"></select></label>
+ <label>Predloga<select id="template"></select></label>
+ <label>Osvetlitev<select id="lighting"></select></label>
+ <label>Barvna paleta<select id="palette"></select></label>
+ <label>Naslov<input id="title" placeholder="Naslov kadra"></label>
+</div>
+<div id="toast" hidden></div>
+<script src="./mobile-app.js"></script>
+</body>
+</html>

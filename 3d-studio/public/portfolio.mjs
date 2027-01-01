@@ -1,0 +1,268 @@
+// Unified AMS Solutions & Tremble portfolio catalog (synced from unfab/ams-studio)
+export const brandPalettes=[
+ {id:'amsNavy',name:'AMS Navy · Electric Blue',bg:'#08182d',accent:'#2E6FF2',bgStyle:'mesh',lighting:'keynote',font:'modern'},
+ {id:'amsAlabaster',name:'AMS Alabaster · Svetel studio',bg:'#FAF9F6',accent:'#2E6FF2',bgStyle:'light',lighting:'daylight',font:'modern'},
+ {id:'trembleRose',name:'Tremble · Rose Edition',bg:'#1A1A18',accent:'#F4436C',bgStyle:'mesh',lighting:'keynote',font:'editorial'},
+ {id:'amsLime',name:'AMS Studio · Lime Dark',bg:'#152c32',accent:'#c9ff70',bgStyle:'mesh',lighting:'studio',font:'modern'},
+ {id:'titanium',name:'Titanium · High Contrast',bg:'#141414',accent:'#ffffff',bgStyle:'radial',lighting:'titanium',font:'tech'}
+];
+
+export const portfolio=[
+ {
+  slug:'tremble',
+  title:'Tremble.',
+  category:'PROXIMITY DISCOVERY PLATFORM',
+  tier:'flagship',
+  url:'https://trembledating.com',
+  image:'tremble-live-screenshot.png',
+  secondaryImage:'tremble-hero-screenshot.png',
+  logo:'tremble-logo.png',
+  brand:'TREMBLE',
+  bg:'#1A1A18',
+  accent:'#F4436C',
+  bgStyle:'mesh',
+  lighting:'keynote',
+  font:'editorial',
+  device:'phone',
+  headline:'Meet Someone *Real.*',
+  subtitle:'Zero swiping. BLE Proximity Engine.',
+  callouts:[
+   {badge:'BLE RADAR',title:'< 1 %',label:'Dnevna poraba baterije',x:-14,y:-26,z:1.2,style:'glass',enter:.12,exit:.92},
+   {badge:'PRIVACY',title:'30 min',label:'Začasno okno srečanja',x:28,y:26,z:1.15,scale:.88,style:'accent',enter:.22,exit:.94}
+  ]
+ },
+ {
+  slug:'portsped',
+  title:'Portšped d.o.o.',
+  category:'LOGISTICS & FREIGHT FORWARDING',
+  tier:'client',
+  url:'https://portsped.netlify.app/',
+  image:'portsped-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',
+  accent:'#2E6FF2',
+  bgStyle:'mesh',
+  lighting:'keynote',
+  font:'modern',
+  device:'laptop',
+  headline:'Globalna logistika. *V živo.*',
+  subtitle:'Centralizirana platforma za tovor in carinjenje.',
+  callouts:[
+   {badge:'FAZA 2',title:'100 %',label:'Digitalno sledenje pošiljk',x:-16,y:-24,z:1.2,style:'glass',enter:.14,exit:.92}
+  ]
+ },
+ {
+  slug:'lenova',
+  title:'Lenova Računovodstvo',
+  category:'FINANCIAL & TAX ADVISORY',
+  tier:'client',
+  url:'https://lenova-racunovodstvo.netlify.app/',
+  image:'lenova-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',
+  accent:'#2E6FF2',
+  bgStyle:'mesh',
+  lighting:'studio',
+  font:'modern',
+  device:'laptop',
+  headline:'Sodobno *računovodstvo.*',
+  subtitle:'Avtomatiziran portal za dokumente in davčno svetovanje.',
+  callouts:[
+   {badge:'PORTAL STRANK',title:'3× hitreje',label:'Brez ročnega pošiljanja prilog',x:-14,y:-24,z:1.2,style:'glass',enter:.15,exit:.92}
+  ]
+ },
+ {
+  slug:'ferokor',
+  title:'Ferokor',
+  category:'METALLURGY & MECHANICAL ARCHITECTURE',
+  tier:'demo',
+  url:'https://ferokor.netlify.app/',
+  image:'ferokor-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',accent:'#2E6FF2',bgStyle:'mesh',lighting:'titanium',font:'modern',device:'laptop',
+  headline:'Industrijska *natančnost.*',subtitle:'Metalurgija in strojni inženiring.'
+ },
+ {
+  slug:'sustar',
+  title:'Krovstvo Šuštar',
+  category:'ROOFING & TIMBER CONSTRUCTION',
+  tier:'demo',
+  url:'https://krovstvo-sustar.netlify.app/',
+  image:'sustar-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',accent:'#2E6FF2',bgStyle:'mesh',lighting:'studio',font:'modern',device:'laptop',
+  headline:'Trdna *streha.* Jasna ponudba.',subtitle:'Krovstvo in lesene konstrukcije.'
+ },
+ {
+  slug:'gmmarc',
+  title:'GM Marc',
+  category:'CIVIL CONSTRUCTION & EARTHWORKS',
+  tier:'demo',
+  url:'https://gm-marc.netlify.app/',
+  image:'gmmarc-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',accent:'#2E6FF2',bgStyle:'mesh',lighting:'studio',font:'modern',device:'laptop',
+  headline:'Gradbeništvo *nove generacije.*',subtitle:'Nizke gradnje in zemeljska dela.'
+ },
+ {
+  slug:'delfin',
+  title:'Restavracija Delfin',
+  category:'GASTRONOMY & SEASIDE DINING',
+  tier:'demo',
+  url:'https://restavracija-delfin.netlify.app/',
+  image:'delfin-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#0c1e2e',accent:'#57c7ff',bgStyle:'mesh',lighting:'daylight',font:'editorial',device:'phone',
+  headline:'Okus *morja.* Spletne rezervacije.',subtitle:'Gastronomska izkušnja ob obali.'
+ },
+ {
+  slug:'formus',
+  title:'Formus d.o.o.',
+  category:'CNC & METALWORK',
+  tier:'demo',
+  url:'https://formus-doo.netlify.app/',
+  image:'formus-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',accent:'#2E6FF2',bgStyle:'mesh',lighting:'titanium',font:'tech',device:'laptop',
+  headline:'CNC obdelava *brez kompromisov.*',subtitle:'Industrijska natančnost in proizvodnja.'
+ },
+ {
+  slug:'spark',
+  title:'Gostilna Spark',
+  category:'RESTAURANT & CATERING',
+  tier:'demo',
+  url:'https://gostilna-spark.netlify.app/',
+  image:'spark-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#1d1715',accent:'#ffb76b',bgStyle:'mesh',lighting:'studio',font:'editorial',device:'phone',
+  headline:'Digitalni meni in *catering.*',subtitle:'Sodobna predstavitev gostilne in dogodkov.'
+ },
+ {
+  slug:'slavnik',
+  title:'Gostišče Pod Slavnikom',
+  category:'TOURISM & ACCOMMODATION',
+  tier:'demo',
+  url:'https://pod-slavnikom.netlify.app/',
+  image:'slavnik-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#14251d',accent:'#a9f07a',bgStyle:'mesh',lighting:'daylight',font:'editorial',device:'laptop',
+  headline:'Narava, oddih in *rezervacije.*',subtitle:'Turizem, nastanitve in domača kuhinja.'
+ },
+ {
+  slug:'pockaj',
+  title:'Počkaj d.o.o.',
+  category:'STEEL STRUCTURES',
+  tier:'demo',
+  url:'https://pockaj.netlify.app/',
+  image:'pockaj-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',accent:'#2E6FF2',bgStyle:'mesh',lighting:'titanium',font:'modern',device:'laptop',
+  headline:'Jeklene *konstrukcije.*',subtitle:'Industrijska infrastruktura po meri.'
+ },
+ {
+  slug:'gopack',
+  title:'Gopack d.o.o.',
+  category:'PACKAGING AUTOMATION',
+  tier:'demo',
+  url:'https://gopack-doo.netlify.app/',
+  image:'gopack-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',accent:'#2E6FF2',bgStyle:'mesh',lighting:'keynote',font:'tech',device:'laptop',
+  headline:'Avtomatizacija *pakiranja.*',subtitle:'Pametni stroji in industrijske linije.'
+ },
+ {
+  slug:'kodelja',
+  title:'Kleparstvo Kodelja',
+  category:'ROOFING & SHEET METAL',
+  tier:'demo',
+  url:'https://kleparstvo-kodelja.netlify.app/',
+  image:'kodelja-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',accent:'#2E6FF2',bgStyle:'mesh',lighting:'studio',font:'modern',device:'laptop',
+  headline:'Mojstrsko *kleparstvo.*',subtitle:'Kakovostna izvedba in hitro povpraševanje.'
+ },
+ {
+  slug:'likar',
+  title:'Mizarstvo Likar',
+  category:'CUSTOM JOINERY & WOOD',
+  tier:'demo',
+  url:'https://mizarstvo-likar.netlify.app/',
+  image:'likar-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#1d1916',accent:'#e2b887',bgStyle:'mesh',lighting:'daylight',font:'editorial',device:'laptop',
+  headline:'Interier *po meri.*',subtitle:'Unikatno mizarstvo in sodobno oblikovanje.'
+ },
+ {
+  slug:'piran',
+  title:'Piran Inštalacije',
+  category:'HVAC & MECH ENGINEERING',
+  tier:'demo',
+  url:'https://piran-instalacije.netlify.app/',
+  image:'piran-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',accent:'#3cc7ff',bgStyle:'mesh',lighting:'studio',font:'modern',device:'laptop',
+  headline:'Pametne *strojne inštalacije.*',subtitle:'Ogrevanje, hlajenje in energetska učinkovitost.'
+ },
+ {
+  slug:'prinaju',
+  title:'Pri Naju',
+  category:'HOSPITALITY & BOUTIQUE EXPERIENCE',
+  tier:'demo',
+  url:'https://prinaju.netlify.app/',
+  image:'prinaju-screenshot.png',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#1c1722',accent:'#f5a3b7',bgStyle:'mesh',lighting:'daylight',font:'editorial',device:'phone',
+  headline:'Butično *doživetje.*',subtitle:'Sodobna spletna predstavitev.'
+ },
+ {
+  slug:'luft-bistro',
+  title:'Luft Bistro',
+  category:'GASTRONOMY & HOSPITALITY',
+  tier:'demo',
+  url:'https://luft-bistro.netlify.app/',
+  image:'',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',accent:'#2E6FF2',bgStyle:'mesh',lighting:'studio',font:'editorial',device:'phone',
+  headline:'Luft *Bistro.*',subtitle:'Sodobna gastronomska izkušnja.'
+ },
+ {
+  slug:'astra-group',
+  title:'Astra Group',
+  category:'CONSTRUCTION & INFRASTRUCTURE',
+  tier:'demo',
+  url:'https://astra-group.netlify.app/',
+  image:'',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',accent:'#2E6FF2',bgStyle:'mesh',lighting:'keynote',font:'modern',device:'laptop',
+  headline:'Astra *Group.*',subtitle:'Gradbeništvo in B2B infrastruktura.'
+ },
+ {
+  slug:'vv-inzeniring',
+  title:'VV Inženiring',
+  category:'ENGINEERING & ARCHITECTURE',
+  tier:'demo',
+  url:'https://vv-inzeniring.netlify.app/',
+  image:'',
+  logo:'ams-solutions-logo.png',
+  brand:'AMS SOLUTIONS',
+  bg:'#08182d',accent:'#2E6FF2',bgStyle:'mesh',lighting:'titanium',font:'modern',device:'laptop',
+  headline:'VV *Inženiring.*',subtitle:'Arhitektura in gradbeni inženiring.'
+ }
+];
