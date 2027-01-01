@@ -39,7 +39,10 @@ fn find_server_script() -> Option<PathBuf> {
     {
         let candidates = [
             dir.join("3d-studio").join("server.mjs"),
-            dir.join("..").join("Resources").join("3d-studio").join("server.mjs"),
+            dir.join("..")
+                .join("Resources")
+                .join("3d-studio")
+                .join("server.mjs"),
             dir.join("..").join("3d-studio").join("server.mjs"),
         ];
         for candidate in candidates {
@@ -80,9 +83,8 @@ fn find_node() -> String {
 pub fn launch() -> Result<String, String> {
     let url = format!("http://127.0.0.1:{STUDIO_PORT}/?nle=1");
     if !port_listening() {
-        let script = find_server_script().ok_or_else(|| {
-            "3d-studio/server.mjs was not found beside AMS Studio".to_owned()
-        })?;
+        let script = find_server_script()
+            .ok_or_else(|| "3d-studio/server.mjs was not found beside AMS Studio".to_owned())?;
         let cwd = script
             .parent()
             .ok_or_else(|| "Invalid 3D Studio directory".to_owned())?;
@@ -100,14 +102,14 @@ pub fn launch() -> Result<String, String> {
             const CREATE_NO_WINDOW: u32 = 0x0800_0000;
             cmd.creation_flags(CREATE_NO_WINDOW);
         }
-        let child = cmd.spawn().map_err(|error| {
-            format!("Could not start Node.js ({node}) for 3D Studio: {error}")
-        })?;
-        if let Ok(mut slot) = child_slot().lock() {
-            if let Some(mut old) = slot.replace(child) {
-                let _ = old.kill();
-                let _ = old.wait();
-            }
+        let child = cmd
+            .spawn()
+            .map_err(|error| format!("Could not start Node.js ({node}) for 3D Studio: {error}"))?;
+        if let Ok(mut slot) = child_slot().lock()
+            && let Some(mut old) = slot.replace(child)
+        {
+            let _ = old.kill();
+            let _ = old.wait();
         }
         let deadline = Instant::now() + Duration::from_secs(6);
         while Instant::now() < deadline {

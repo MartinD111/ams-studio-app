@@ -75,6 +75,11 @@ ggml-base.dll                  16    0     0      0          0
 ggml-vulkan.dll                48    0     0      0          0
 whisper.dll                    48    0     0      0          0
 
+# Bundled esbuild binary inside 3d-studio/node_modules (Go runtime dispatches
+# AVX2/AVX-512 paths via CPUID at run time).
+esbuild.exe                    any
+esbuild                        any
+
 # Concat itself. It holds dispatched code of its own - memchr, aho-corasick
 # and ring choose AVX2 or BMI2 paths at run time (ring's hand-written
 # cryptography is where mulx and rorx come from), and Skia carries its

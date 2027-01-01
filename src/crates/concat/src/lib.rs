@@ -2643,7 +2643,12 @@ fn start(project: Option<std::path::PathBuf>, smoke: Smoke) -> Result<(), slint:
         // Ensure the local JSON-RPC automation server is running so the 3D
         // Studio two-way timeline bridge connects on the very first click.
         if state.host.server.is_none()
-            && let Ok(address) = state.prefs.server.listen.trim().parse::<std::net::SocketAddr>()
+            && let Ok(address) = state
+                .prefs
+                .server
+                .listen
+                .trim()
+                .parse::<std::net::SocketAddr>()
         {
             let exporter = state.host.exporter.clone();
             let open_projects = state.host.open_projects.clone();
